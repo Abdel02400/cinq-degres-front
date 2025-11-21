@@ -1,0 +1,86 @@
+@use '../../../../functions/spacing' as *;
+@use '../../../../mixins/typo' as *;
+@use '../../../../variables/screen-size' as *;
+
+.home-presentation-agency {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(6);
+    padding-top: space(6);
+    padding-bottom: space(6);
+    background-color: var(--background-beige);
+
+    .home-presentation-agency__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: space(6);
+
+        .home-presentation-agency__content-title {
+            @include typo(principal-title);
+
+            .home-presentation-agency__content-title__pastille {
+                position: relative;
+                margin-left: space(2);
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 50px;
+                    background-color: var(--bakground-orange);
+                }
+            }
+        }
+
+        .home-presentation-agency__content-text {
+            @include typo(text);
+        }
+
+        .button {
+            align-self: center;
+        }
+    }
+
+    .home-presentation-agency__images {
+        flex: 1;
+        position: relative;
+        z-index: 5;
+
+        .home-presentation-agency__images-principal {
+            display: flex;
+            min-height: 300px;
+            max-width: 400px;
+        }
+
+        .home-presentation-agency__abstract-plant {
+            position: absolute;
+            z-index: -1;
+            display: flex;
+            width: 300px;
+            min-height: 150px;
+            bottom: -100px;
+            left: -50px;
+        }
+    }
+}
+
+@media only screen and (min-width: $medium-breakpoint) {
+  .home-presentation-agency {
+    flex-direction: row;
+
+    .home-presentation-agency__content {
+        .button {
+            align-self: flex-start;
+        }
+    }
+
+    .home-presentation-agency__images {
+        .home-presentation-agency__images-principal {
+            max-width: 100%;
+        }
+    }
+  }
+}

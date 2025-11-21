@@ -1,0 +1,12 @@
+@use '../../../functions/spacing' as *;
+@use 'home-presentation/home-presentation';
+@use 'home-expertise/home-expertise';
+@use 'home-offer/home-offer';
+@use 'home-partner/home-partner';
+@use 'home-join-us/home-join-us';
+@use 'home-actuality/home-actuality';
+@use 'home-need-something/home-need-something';
+
+.home {
+    padding-top: space(10);
+}

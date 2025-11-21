@@ -1,0 +1,119 @@
+@use '../../../../functions/spacing' as *;
+@use '../../../../mixins/typo' as *;
+@use '../../../../variables/screen-size' as *;
+
+.home-presentation-stats {
+    position: relative;
+    z-index: 5;
+    background: linear-gradient(
+        to bottom,
+        var(--background-beige) 0%,
+        var(--background-beige) 20%,
+        var(--background-primary) 20%,
+        var(--background-primary) 100%
+    );
+
+    .home-presentation-stats__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: space(2);
+        gap: space(6);
+        background-color: var(--tonic);
+        border-radius: var(--border-radius);
+
+        .title {
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .home-presentation-stats__swiper-items {
+            user-select: none;
+            display: flex;
+            touch-action: pan-y;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+
+            .swiper-wrapper {
+                display: flex;
+                padding-bottom: space(4);
+
+                .swiper-slide {
+                  flex-shrink: 0;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                }
+            }
+
+            .swiper-pagination {
+                position: absolute;
+                bottom: 0;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                .swiper-pagination-bullet:only-child {
+                  visibility: hidden;
+                }
+
+                .swiper-pagination-bullet {
+                  width: 12px;
+                  height: 12px;
+                  margin: 0 4px;
+                  border-radius: 50%;
+                  background-color: var(--background-grey);
+                  cursor: pointer;
+                }
+
+                .swiper-pagination-bullet-active {
+                  background-color: var(--background-primary);
+                }
+            }
+        }
+
+        .home-presentation-stats__items {
+            display: flex;
+            justify-content: space-around;
+            gap: space(8);
+        }
+
+        .home-presentation-stats__item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: space(2);
+            text-align: center;
+            padding: space(6) space(4);
+            background-color: var(--background-primary);
+            border-radius: 0 500px 500px 500px;
+            min-width: 250px;
+            max-width: 250px;
+            height: 100%;
+
+            .home-presentation-stats__item-number {
+                @include typo(counter);
+            }
+
+            .home-presentation-stats__item-content {
+                @include typo(text);
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: $small-breakpoint) {
+  .home-presentation-stats {
+    .home-presentation-stats__content {
+        padding: space(6);
+
+        .home-presentation-stats__items {
+          .home-presentation-stats__item {
+            height: auto;
+          }
+        }
+    }
+  }
+}

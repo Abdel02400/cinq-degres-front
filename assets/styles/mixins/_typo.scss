@@ -1,0 +1,107 @@
+@use '../variables/font-size' as *;
+@use '../variables/fonts' as *;
+@use '../variables/screen-size' as *;
+
+@mixin principal-title {
+    font-family: $font-regular;
+    font-size: $title-h1-size-mobile;
+    color: var(--tonic);
+
+    @media only screen and (min-width: $small-breakpoint) {
+        font-size: $title-h1-size;
+    }
+}
+
+@mixin title {
+    font-family: $font-regular;
+    font-size: $title-h2-size-mobile;
+    color: var(--tonic);
+
+    @media only screen and (min-width: $small-breakpoint) {
+        font-size: $title-h2-size;
+    }
+}
+
+@mixin little-title {
+    font-family: $font-regular;
+    font-size: $title-h3-size-mobile;
+
+    @media only screen and (min-width: $small-breakpoint) {
+        font-size: $title-h3-size;
+    }
+}
+
+@mixin text {
+    font-family: $font-regular;
+    font-size: $text-size;
+    color: var(--text-primary);
+}
+
+@mixin small-text {
+    font-size: $small-text-size;
+    font-family: $font-regular;
+}
+
+@mixin link {
+    font-size: $link-size;
+}
+
+@mixin counter {
+    font-family: $font-bold;
+    font-size: $counter-size;
+    color: var(--tonic);
+}
+
+@mixin h1 {
+    font-size: $title-h1-size;
+}
+
+@mixin paragraphe {
+    font-size: $paragraphe-size;
+    font-family: $font-regular;
+}
+
+@mixin medium-text {
+    font-size: $medium-text-size;
+    font-family: $font-regular;
+}
+
+@mixin h2 {
+    font-size: $title-h2-size;
+    font-family: $font-regular;
+    color: var(--tonic);
+}
+
+@mixin h3 {
+    font-size: $title-h3-size;
+    font-family: $font-regular;
+    color: var(--tonic);
+}
+
+@mixin link {
+    font-size: $link-size;
+}
+
+@mixin typo($type) {
+    @if $type == 'principal-title' {
+        @include principal-title;
+    } @else if $type == 'title' {
+        @include title;
+    } @else if $type == 'little-title' {
+        @include little-title;
+    } @else if $type == 'text' {
+        @include text;
+    } @else if $type == 'counter' {
+        @include counter;
+    } @else if $type == 'h3' {
+        @include h3;
+    } @else if $type == 'link' {
+        @include link;
+    } @else if $type == 'small-text' {
+        @include small-text;
+    } @else if $type == 'medium-text' {
+        @include medium-text;
+    } @else if $type == 'paragraphe' {
+        @include paragraphe;
+    }
+}

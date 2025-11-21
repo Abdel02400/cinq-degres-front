@@ -1,0 +1,40 @@
+@use '../../functions/spacing' as *;
+@use '../../mixins/typo' as *;
+
+.footer-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(6);
+
+    .footer-mobile__links {
+        display: flex;
+        flex-direction: column;
+        gap: space(1);
+
+        .footer-mobile__link {
+            cursor: pointer;
+            @include typo(link);
+        }
+    }
+
+    .footer-mobile__location-items {
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+
+        .footer-mobile__location-item {
+            display: flex;
+            flex-direction: column;
+            gap: space(1);
+
+            .footer-mobile__location-item__title {
+                color: var(--tonic);
+            }
+
+            .footer-mobile__location-item__content {
+                @include typo(link);
+            }
+        }
+    }
+}

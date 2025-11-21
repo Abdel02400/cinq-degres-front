@@ -1,0 +1,36 @@
+@use '../functions/spacing' as *;
+@use '../mixins/typo' as *;
+
+.article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--background-grey);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    min-width: 300px;
+    max-width: 400px;
+
+    .article__banner {
+        display: flex;
+        width: 100%;
+        min-height: 150px;
+    }
+
+    .article__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: space(4);
+        padding: space(4);
+
+        .article__content-title {
+            @include typo(little-title);
+        }
+
+        .article__content-text {
+            @include typo(text);
+        }
+    }
+}

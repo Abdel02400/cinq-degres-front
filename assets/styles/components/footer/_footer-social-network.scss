@@ -1,0 +1,27 @@
+@use '../../functions/spacing' as *;
+
+.footer-social-network {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+
+    .footer-social-network__logo {
+        display: flex;
+        min-width: 145px;
+        max-width: 145px;
+        min-height: 100px;
+    }
+
+    .footer-social-network__icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: space(2);
+
+        .icon {
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+        }
+    }
+}

@@ -1,0 +1,33 @@
+@use '../../../../functions/spacing' as *;
+@use '../../../../variables/screen-size' as *;
+
+.home-offer {
+    padding-top: space(10);
+    padding-bottom: space(10);
+
+    .home-offer__content {
+        padding-top: space(10);
+        padding-bottom: space(10);
+        background-color: var(--background-blue-light);
+        display: flex;
+        flex-direction: column;
+        gap: space(10);
+        align-items: center;
+
+        .home-offer__items {
+            display: flex;
+            flex-direction: column;
+            gap: space(6);
+        }
+    }
+}
+
+@media only screen and (min-width: $medium-breakpoint) {
+  .home-offer {
+    .home-offer__content {
+        .home-offer__items {
+            flex-direction: row;
+        }
+    }
+  }
+}

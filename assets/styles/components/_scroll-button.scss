@@ -1,0 +1,23 @@
+@use '../functions/spacing' as *;
+
+.scroll-button {
+    background: var(--background-primary);
+    border-radius: var(--small-border-radius);
+    border: 2px solid var(--tonic);
+    box-shadow: var(--box-shadow);
+    position: fixed;
+    right: space(4);
+    bottom: space(4);
+    padding: space(2);
+    cursor: pointer;
+    animation: hithere 1s ease-in-out;
+    z-index: 50;
+}
+
+@keyframes hithere {
+    30% { transform: scale(1.2); }
+    40%, 60% { transform: rotate(-20deg) scale(1.2); }
+    50% { transform: rotate(20deg) scale(1.2); }
+    70% { transform: rotate(0deg) scale(1.2); }
+    100% { transform: scale(1); }
+  }

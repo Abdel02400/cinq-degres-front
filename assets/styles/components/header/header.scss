@@ -1,0 +1,64 @@
+@use '../../variables/fonts' as fonts;
+@use '../../variables/screen-size' as *;
+@use '../../functions/spacing' as *;
+@use 'header-desktop';
+@use 'header-mobile';
+
+.header {
+    width: 100%;
+    position: fixed;
+    z-index: 60;
+    background-color: var(--background-primary);
+    box-shadow: var(--header-box-shadow);
+
+    &.header__is-open .header__content {
+        justify-content: center;
+        height: 100vh;
+
+        .header__logo,
+        .header__side {
+            position: absolute;
+            height: 50px;
+        }
+
+        .header__logo {
+            left: calc(50% - var(--container-width) / 2);
+        }
+
+        .header__side {
+            right: calc(50% - var(--container-width) / 2);
+        }
+    }
+
+    .header__content {
+        display: flex;
+        justify-content: space-between;
+        gap: space(2);
+        position: relative;
+        padding-top: space(2);
+        padding-bottom: space(2);
+
+        .header__side {
+            display: flex;
+            align-items: center;
+        }
+
+        .header__logo {
+            display: flex;
+            min-width: 50px;
+            max-width: 50px;
+            min-height: 50px;
+        }
+    }
+}
+
+@media only screen and (min-width: $large-breakpoint) {
+    .header {
+        .header__content {
+            .header__logo {
+                min-width: 150px;
+                max-width: 150px;
+            }
+        }
+    }
+}

@@ -1,0 +1,48 @@
+@use '../functions/spacing' as *;
+
+.tooltip {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+
+.tooltip__input {
+  position: absolute;
+  opacity: 0;
+  z-index: -1;
+}
+
+.tooltip__text {
+  width: max-content;
+  max-width: calc(100% - var(--space) * 4);
+  opacity: 0;
+  position: absolute;
+  filter: blur(5px);
+  transition: all .15s ease;
+  transform: scale(0.8);
+
+  > span {
+    margin: calc(var(--space) * 5) 0;
+    display: block;
+    font-size: 16px;
+    line-height: 18px;
+    text-align: left;
+    background-color: var(--background-primary);
+    padding: space(2) space(4);
+    border-radius: var(--border-radius);
+    white-space: normal;
+    box-shadow: 0 5px 9px 0 rgba(31,39,42,.2);
+  }
+
+
+  .link {
+    overflow-wrap: break-word;
+  }
+}
+
+.tooltip__text.tooltip__text--open {
+  opacity: 1;
+  z-index: 30;
+  transform: scale(1);
+  filter: blur(0px);
+}

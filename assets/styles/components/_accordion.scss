@@ -1,0 +1,48 @@
+@use '../functions/spacing' as *;
+@use '../mixins/typo' as *;
+
+.accordion {
+    width: 100%;
+    border-bottom: 1px solid var(--tonic);
+
+    .accordion__title {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--tonic);
+        gap: space(2);
+        margin-bottom: space(2);
+        @include typo(little-title);
+
+        .accordion__title-text {
+            display: flex;
+            align-items: center;
+            gap: space(2);
+        }
+
+        .icon {
+            transform: rotate(-180deg);
+
+            svg {
+                transition: all .2s ease-in-out;
+            }
+        }
+    }
+
+    .accordion__content {
+        overflow: hidden;
+        transition: max-height var(--open-list-animation-duration) ease-out;
+        max-height: 0;
+    }
+
+    &.accordion--open {
+        padding-bottom: space(2);
+
+        .accordion__title {
+            .icon svg {
+                transform: rotate(-180deg);
+            }
+        }
+    }
+}

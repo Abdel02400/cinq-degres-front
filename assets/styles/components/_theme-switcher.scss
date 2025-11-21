@@ -1,0 +1,63 @@
+.theme-switcher {
+    display: flex;
+    align-items: center;
+
+    &.theme-switcher__dark {
+        .theme-switcher__circle {
+            transform: translate(-115%, -50%);
+            left: 100%;
+
+            .icon {
+                &.sun-icon {
+                    margin-top: 200%;
+                }
+
+                &.moon-icon {
+                    margin-top: 0%;
+                }
+            }
+        }
+    }
+
+    .theme-switcher__display {
+        display: flex;
+        width: 60px;
+        height: 30px;
+        border-radius: 999px;
+        background-color: var(--background-secondary);
+        cursor: pointer;
+        position: relative;
+        transition: all 0.5s ease-in-out;
+    }
+
+    .theme-switcher__circle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 25px;
+        height: 25px;
+        border-radius: 99px;
+        background-color: var(--background-primary);
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translate(15%, -50%);
+        transition: all 0.5s ease-in-out;
+        overflow: hidden;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            transition: all 0.5s ease-in-out;
+
+            &.sun-icon {
+                margin-top: 0%;
+            }
+
+            &.moon-icon {
+                margin-top: -200%;
+            }
+        }
+    }
+}

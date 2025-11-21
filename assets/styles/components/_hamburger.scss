@@ -1,0 +1,44 @@
+.hamburger {
+    cursor: pointer;
+    width: 25px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+
+    .hamburger__item,
+    .hamburger__item::before,
+    .hamburger__item::after {
+        background-color: var(--tonic);
+        height: 4px;
+        min-width: 25px;
+        position: relative;
+        border-radius: 2px;
+        transition: all 0.2s ease-in;
+    }
+
+    .hamburger__item::before {
+        content: '';
+        position: absolute;
+        margin-top: -9px;
+    }
+    
+    .hamburger__item::after {
+      content: '';
+      position: absolute;
+      margin-top: 9px;
+    }
+}
+
+.hamburger.active {
+    .hamburger__item {
+        background: transparent;
+    }
+    .hamburger__item::before {
+        transform-origin: 10% 65%;
+        transform: rotate(45deg) scale(1.3, 1);
+    }
+    .hamburger__item::after {
+        transform-origin: 16% 35%;
+        transform: rotate(-45deg) scale(1.3, 1);
+    }
+}

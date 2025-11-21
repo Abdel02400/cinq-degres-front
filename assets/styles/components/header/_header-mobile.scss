@@ -1,0 +1,17 @@
+@use '../../functions/spacing' as *;
+
+.header-mobile {
+    width: 100%;
+    display: flex;
+    padding-top: space(10);
+
+    .header-mobile__links {
+        display: flex;
+        padding-right: space(1);
+        flex-direction: column;
+        gap: space(4);
+        width: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+}

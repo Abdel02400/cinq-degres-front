@@ -1,0 +1,48 @@
+.rotating-text-animation {
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.7s;
+
+    .rotating-text-animation__item {
+        display: inline-block;
+        width: 100%;
+        position: absolute;
+        opacity: 0;
+        // transform: translateY(50%);
+        animation: displayOutAnimation 0.5s;
+        // transition: opacity 0.3s 0.3s;
+
+        &.current {
+            opacity: 1;
+            animation: displayInAnimation 0.5s;
+            // animation-delay: 10s;
+        }
+    }
+}
+
+@keyframes displayInAnimation {
+    0% {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(10%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes displayOutAnimation {
+    0% {
+        opacity: 1;
+        transform: translateY(0%);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+}

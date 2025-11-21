@@ -1,0 +1,96 @@
+@use '../../../../functions/spacing' as *;
+@use '../../../../mixins/typo' as *;
+@use '../../../../variables/screen-size' as *;
+
+.home-actuality {
+    display: flex;
+    flex-direction: column;
+    gap: space(8);
+    padding-top: space(10);
+    padding-bottom: space(10);
+    position: relative;
+
+    .home-actuality__plant-high {
+        display: flex;
+        position: absolute;
+        left: 0;
+        top: -50px;
+        min-height: 150px;
+        width: 200px;
+        transform: rotate(5deg);
+    }
+
+    .home-actuality__content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: space(6);
+
+        .home-actuality__context-text {
+          @include typo(text);
+        }
+
+        .button {
+          align-self: center;
+        }
+    }
+
+    .home-actuality__swiper-articles {
+        user-select: none;
+        display: flex;
+        touch-action: pan-y;
+        position: relative;
+        overflow: hidden;
+
+        .swiper-wrapper {
+            display: flex;
+            padding-bottom: space(4);
+
+            .swiper-slide {
+              flex-shrink: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+        }
+
+        .swiper-pagination {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .swiper-pagination-bullet:only-child {
+              visibility: hidden;
+            }
+
+            .swiper-pagination-bullet {
+              width: 12px;
+              height: 12px;
+              margin: 0 4px;
+              border-radius: 50%;
+              background-color: var(--background-grey);
+              cursor: pointer;
+            }
+
+            .swiper-pagination-bullet-active {
+              background-color: var(--tonic);
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: $medium-breakpoint) {
+  .home-actuality {
+    flex-direction: row;
+    padding-right: 0;
+
+    .home-actuality__content {
+      .button {
+        align-self: flex-start;
+      }
+    }
+  }
+}

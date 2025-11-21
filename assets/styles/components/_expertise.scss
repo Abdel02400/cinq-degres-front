@@ -1,0 +1,124 @@
+@use '../functions/spacing' as *;
+@use '../mixins/typo' as *;
+
+.expertise-mobile {
+    .accordion {
+        border-bottom: none;
+        border-radius: var(--border-radius);
+        background-color: var(--background-grey);
+
+        &.accordion--open {
+            .accordion__title {
+                .accordion__title-text {
+                    .icon svg {
+                        transform: none;
+                    }
+                }
+            }
+        }
+
+        .accordion__title {
+            margin-bottom: 0;
+            padding: space(1) space(2);
+            color: var(--text-primary);
+
+            .accordion__title-text {
+                .icon {
+                    border-radius: 50px;
+                    border: var(--border-icon-orange);
+                    padding: space(1);
+                    transform: none;
+
+                    svg {
+                        width: 24px;
+                    }
+                }
+            }
+        }
+
+        .accordion__content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: space(2);
+            padding: 0 space(2);
+        }
+    }
+}
+
+.expertise {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: space(6) space(4);
+    background-color: var(--background-grey);
+    border-radius: var(--border-radius);
+    text-align: center;
+    position: relative;
+
+    .expertise__title {
+        @include typo(little-title);
+    }
+
+    .expertise__text {
+        @include typo(text);
+    }
+
+    &.animation-on {
+        .expertise__off {
+            animation: fadein 0.5s ease-in-out forwards;
+        }
+    }
+
+    .expertise__on {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: space(4);
+    }
+
+    .expertise__off {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: space(4);
+        background-color: var(--background-grey);
+        border-radius: var(--border-radius);
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        animation: fadeout 0.5s ease-in-out;
+
+        .icon {
+            border-radius: 50px;
+            border: var(--border-icon-orange);
+            padding: space(2);
+
+            svg {
+                width: 24px;
+            }
+        }
+    }
+}
+
+@keyframes fadein {
+    from { 
+        opacity: 1;
+    }
+    to { 
+        opacity: 0;
+        z-index: -1;
+    }
+}
+
+@keyframes fadeout {
+    from { 
+        opacity: 0;
+    }
+    to { 
+        opacity: 1;
+    }
+}

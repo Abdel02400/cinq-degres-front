@@ -1,0 +1,28 @@
+@use '../../functions/spacing' as *;
+
+.header-desktop {
+    display: flex;
+    align-items: center;
+
+    .header-desktop__links {
+        display: flex;
+        gap: space(4);
+
+        .header-desktop__link {
+            display: flex;
+            align-items: center;
+            gap: space(1);
+            color: var(--tonic);
+            border-radius: var(--border-radius);
+            padding: space(1);
+
+            &:hover {
+                background-color: var(--background-button-light-hover);
+            }
+
+            .icon {
+                transform: rotate(-180deg);
+            }
+        }
+    }
+}

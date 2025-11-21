@@ -1,0 +1,86 @@
+@use '../variables/screen-size' as screenSize;
+
+// spacing
+:root {
+    --container-padding: 20px;
+    --container-width: calc(100vw - var(--container-padding) * 2);
+}
+
+@media only screen and (min-width: screenSize.$large-breakpoint) {
+    :root {
+        --container-width: 1160px;
+    }
+}
+
+// colors
+:root {
+    --tonic: #005953;
+    --text-light: #FFF;
+    --text-blue: #0E11A8;
+
+    body.theme-light {
+        --text-primary: #010101;
+    }
+
+    body.theme-dark {
+        --text-primary: #FFF;
+    }
+}
+
+// background & border & box-shadow
+:root {
+    --background-grey-light: #F8F8F8;
+    --background-grey-dark: #ADADAD;
+    
+    --background-beige: #FBF0E5;
+    --background-grey: #F2F2F2;
+    --background-blue: #0E11A8;
+    --background-blue-light: #E6EFEE;
+    --bakground-orange: #F7B17D;
+
+    --border-green: #00FFBC;
+    --border-icon-orange:  1px solid #DB7B4B;
+
+    --background-button-light-hover: #E6EFEE;
+    --background-button-dark-hover: #09312D;
+    
+    body.theme-light {
+        --background-primary: #FFF;
+        --background-secondary: #F3F3F3;
+        --header-box-shadow: 0 1px 6px 0 rgba(32, 33, 36, 0.28);
+        
+        
+        --box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+
+    body.theme-dark {
+        --background-primary: #121212;
+        --background-secondary: #ADB7BE;
+        --header-box-shadow: 0 1px 6px 0 rgba(255, 255, 255, 0.28);
+
+        --box-shadow: rgba(255, 255, 255, 0.35) 0px 5px 15px;
+    }
+}
+
+// spacing
+:root {
+    --space: 8px;
+}
+
+// size
+:root {
+    --large-breakpoint: #{screenSize.$large-breakpoint};
+    --medium-breakpoint: #{screenSize.$medium-breakpoint};
+    --small-breakpoint: #{screenSize.$small-breakpoint};
+}
+
+// border-radius
+:root {
+    --border-radius: 32px;
+    --small-border-radius: 8px;
+}
+
+// animation
+:root {
+    --open-list-animation-duration: 0.2s;
+}

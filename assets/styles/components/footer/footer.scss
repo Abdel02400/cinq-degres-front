@@ -1,0 +1,27 @@
+@use '../../functions/spacing' as *;
+@use 'footer-desktop';
+@use 'footer-mobile';
+@use 'footer-social-network';
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+    padding-top: space(6);
+    padding-bottom: space(4);
+    background-color: var(--background-grey);
+    position: relative;
+
+    .footer__birds {
+        display: flex;
+        min-width: 100px;
+        min-height: 100px;
+        position: absolute;
+        right: space(4);
+        top: space(4);
+    }
+
+    .website-carbon {
+        align-self: flex-end;
+    }
+}

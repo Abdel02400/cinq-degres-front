@@ -1,0 +1,67 @@
+@use '../../../../functions/spacing' as *;
+@use '../../../../variables/screen-size' as *;
+
+.home-partner {
+    padding-top: space(10);
+    padding-bottom: space(10);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(10);
+
+    .swiper-logo {
+        user-select: none;
+        display: flex;
+        touch-action: pan-y;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 150px;
+        mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            white 10%,
+            white 90%,
+            transparent 100%
+        );
+
+        .swiper-wrapper {
+            display: flex;
+            transition-timing-function: linear;
+
+            .swiper-slide {
+                flex-shrink: 0;
+                width: 100px;
+
+                .image-skeleton {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100%;
+                }
+            }
+        }
+    }
+
+    .home-partner__palm-leaf {
+        display: flex;
+        min-height: 150px;
+        width: 250px;
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+}
+
+@media only screen and (min-width: $medium-breakpoint) {
+  .home-partner {
+    .swiper-logo {
+        .swiper-wrapper {
+            .swiper-slide {
+                width: 200px;
+            }
+        }
+    }
+  }
+}

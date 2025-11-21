@@ -1,0 +1,37 @@
+@use '../functions/spacing' as *;
+@use '../mixins/typo' as *;
+
+.website-carbon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(1);
+    margin-right: space(8);
+
+    @include typo(small-text);
+
+    .website-carbon__content {
+        display: flex;
+
+        .website-carbon__content-stats {
+            color: var(--text-blue);
+            background-color: var(--background-primary);
+            padding: space(1);
+            border-top-left-radius: var(--small-border-radius);
+            border-bottom-left-radius: var(--small-border-radius);
+            border: 1px solid var(--border-green);
+            border-right: none;
+        }
+        .website-carbon__content-link {
+            color: var(--text-light);
+            background-color: var(--background-blue);
+            padding: space(1);
+            border-top-right-radius: var(--small-border-radius);
+            border-bottom-right-radius: var(--small-border-radius);
+        }
+    }
+
+    .website-carbon__comment {
+        color: var(--text-blue);
+    }
+}

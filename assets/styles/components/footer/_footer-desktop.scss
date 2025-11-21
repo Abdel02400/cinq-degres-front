@@ -1,0 +1,54 @@
+@use '../../functions/spacing' as *;
+@use '../../mixins/typo' as *;
+
+.footer-desktop {
+    display: flex;
+    gap: space(4);
+
+    .footer-desktop__items {
+        width: 100%;
+        display: flex;
+        gap: space(6);
+        padding-right: space(10);
+
+        .footer-desktop__item {
+            display: flex;
+            flex-direction: column;
+            gap: space(4);
+
+            .footer-desktop__item-title {
+                @include typo(little-title);
+                color: var(--tonic);
+            }
+
+            .footer-desktop__item-list {
+                display: flex;
+                flex-direction: column;
+                gap: space(1);
+
+                .footer-desktop__item-list-element {
+                    @include typo(link);
+                }
+            }
+
+            .footer-desktop__item-location-list {
+                display: flex;
+                gap: space(4);
+
+                .footer-desktop__item-location-list-element {
+                    display: flex;
+                    flex-direction: column;
+                    gap: space(2);
+
+                    .footer-desktop__item-location-list-element__title {
+                        @include typo(h3);
+                    }
+
+                    .footer-desktop__item-location-list-element__content {
+                        @include typo(link);
+                    }
+                }
+            }
+        }
+    }
+}

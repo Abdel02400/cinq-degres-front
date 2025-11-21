@@ -1,0 +1,37 @@
+@use '../mixins/typo' as *;
+
+.title {
+    @include typo(title);
+
+    .title__animation {
+        display: inline-block;
+        position: relative;
+
+        .icon {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+
+            svg {
+                width: 100%;
+                height: calc(100% + 10px);
+
+                path {
+                    animation: animationTitle 1.2s forwards;
+                }
+            }
+        }
+    }
+}
+
+@keyframes animationTitle {
+    0% {
+        stroke-dasharray: 0 1500;
+        opacity: 1;
+    }
+    100% {
+        stroke-dasharray: 1500 1500;
+        opacity: 1;
+    }
+}
